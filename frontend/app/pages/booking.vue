@@ -12,7 +12,8 @@ const form = reactive({
   dropoff: '',
   startDate: '',
   endDate: '',
-  passengers: '2 adults',
+  adults: 2,
+  kids: 0,
   vehicle: '',
   name: '',
   email: '',
@@ -88,11 +89,45 @@ async function submitBooking() {
   errorMessage.value = ''
   try {
     const { request } = useApi()
-    await request('/bookings', { method: 'POST', body: form })
+    const result = await request<{ success: boolean; message?: string }>('/api/bookings', {
+      method: 'POST',
+      body: {
+        pickup: form.pickup,
+        dropoff: form.dropoff,
+        date: form.startDate,
+        endDate: form.endDate,
+        passengers: `${form.adults} ${form.adults === 1 ? 'adult' : 'adults'}, ${form.kids} ${form.kids === 1 ? 'child' : 'children'}`,
+        vehicle: form.vehicle,
+        type: form.vehicle,
+        service: form.vehicle,
+        name: form.name,
+        email: form.email,
+        phone: form.phone,
+        requests: form.notes,
+      },
+    })
+    if (!result.success) {
+      throw new Error(result.message || 'The booking could not be submitted.')
+    }
     state.value = 'sent'
-  } catch {
+  } catch (error) {
     state.value = 'error'
-    errorMessage.value = 'We could not send that just now. Please check the API URL and booking endpoint.'
+    if (
+      typeof error === 'object' &&
+      error !== null &&
+      'data' in error &&
+      typeof error.data === 'object' &&
+      error.data !== null &&
+      'message' in error.data &&
+      typeof error.data.message === 'string'
+    ) {
+      errorMessage.value = error.data.message
+    } else {
+      errorMessage.value =
+        error instanceof Error
+          ? error.message
+          : 'We could not send your booking. Please check the back-office server and try again.'
+    }
   }
 }
 </script>
@@ -230,10 +265,10 @@ async function submitBooking() {
                   "
                 >
                   <option value="" disabled>Choose your ride...</option>
-                  <option value="Saloon">Saloon (City & Airport Transfer)</option>
+                  <option value="KDH">KDH (City & Airport Transfer)</option>
                   <option value="SUV">SUV (Island & Hill Country Tour)</option>
                   <option value="Sedan">Sedan (Long-Distance Comfort)</option>
-                  <option value="Custom Multi-Day Tour">Custom Multi-Day Island Tour</option>
+                  <option value="Hatchback">Hatchback(Long-Distance Comfort)</option>
                 </select>
                 <span
                   class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#6b6d68]"
@@ -378,20 +413,44 @@ async function submitBooking() {
             </label>
 
             <!-- Number of Travelers -->
-            <label class="block text-xs font-medium text-[#3b3e3a] sm:col-span-2">
-              Number of Travelers
-              <input
-                v-model="form.passengers"
-                type="text"
-                required
-                placeholder="2 adults, 1 child"
-                class="
-                  mt-2 w-full rounded-xl bg-[#f1f1ef] px-4 py-3.5 text-sm
-                  font-normal text-[#20231f] placeholder-[#9a9d98] outline-none
-                  transition focus:ring-2 focus:ring-[#f97316]
-                "
-              />
-            </label>
+            <div class="sm:col-span-2">
+              <span class="block text-xs font-medium text-[#3b3e3a]">Number of Travelers</span>
+              <div class="mt-2 grid gap-4 sm:grid-cols-2">
+                <label class="block text-xs font-medium text-[#3b3e3a]">
+                  Adults
+                  <input
+                    v-model.number="form.adults"
+                    type="number"
+                    min="1"
+                    max="10"
+                    step="1"
+                    required
+                    class="
+                      mt-1.5 h-10 w-full rounded-lg bg-[#f1f1ef] px-3 text-sm
+                      font-normal text-[#20231f] outline-none transition
+                      focus:ring-2 focus:ring-[#f97316]
+                    "
+                  />
+                </label>
+
+                <label class="block text-xs font-medium text-[#3b3e3a]">
+                  Kids
+                  <input
+                    v-model.number="form.kids"
+                    type="number"
+                    min="0"
+                    max="10"
+                    step="1"
+                    required
+                    class="
+                      mt-1.5 h-10 w-full rounded-lg bg-[#f1f1ef] px-3 text-sm
+                      font-normal text-[#20231f] outline-none transition
+                      focus:ring-2 focus:ring-[#f97316]
+                    "
+                  />
+                </label>
+              </div>
+            </div>
 
             <!-- Message / Special Requests -->
             <label class="block text-xs font-medium text-[#3b3e3a] sm:col-span-2">

@@ -31,6 +31,7 @@ const vehicles = [
   {
     name: 'Sedan',
     subtitle: 'Long Distance Comfort',
+    ratePerKm: 120,
     type: 'Sedan',
     fuel: 'Petrol',
     transmission: 'Automatic',
@@ -44,6 +45,7 @@ const vehicles = [
   {
     name: 'SUV',
     subtitle: 'Island Explorer (Prado style)',
+    ratePerKm: 250,
     type: 'SUV',
     fuel: 'Diesel / Petrol',
     transmission: 'Automatic',
@@ -57,6 +59,7 @@ const vehicles = [
   {
     name: 'Hatchback',
     subtitle: 'City & Coastal Hopper',
+    ratePerKm: 95,
     type: 'Hatchback',
     fuel: 'Petrol / Hybrid',
     transmission: 'Automatic',
@@ -70,6 +73,7 @@ const vehicles = [
   {
     name: 'Van',
     subtitle: 'Group & Family Travel (KDH)',
+    ratePerKm: 280,
     type: 'Van',
     fuel: 'Diesel',
     transmission: 'Automatic',
@@ -169,7 +173,7 @@ function publicAsset(path: string) {
         <article
           v-for="vehicle in vehicles"
           :key="vehicle.name"
-          class="group row-span-4 grid grid-rows-subgrid gap-y-2.5 overflow-hidden rounded-3xl border border-[#eceae4] bg-white px-6 pt-5 pb-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+          class="group row-span-5 grid min-h-[420px] grid-rows-subgrid gap-y-2.5 overflow-hidden rounded-3xl border border-[#eceae4] bg-white px-6 pt-5 pb-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
         >
           <!-- Row 1: Top Name/Subtitle & Rating -->
           <div class="flex items-start justify-between gap-3">
@@ -198,12 +202,17 @@ function publicAsset(path: string) {
             />
           </div>
 
-          <!-- Row 3: Description -->
+          <!-- Row 3: Per-kilometer pricing -->
+          <p class="text-sm font-semibold text-[#20231f]">
+            LKR {{ vehicle.ratePerKm }} <span class="font-normal text-[#6b6d68]">/ km</span>
+          </p>
+
+          <!-- Row 4: Description -->
           <p class="text-xs leading-5 text-[#6b6d68]">
             {{ vehicle.description }}
           </p>
 
-          <!-- Row 4: Action Button -->
+          <!-- Row 5: Action Button -->
           <div class="pt-1">
             <NuxtLink
               to="/booking"

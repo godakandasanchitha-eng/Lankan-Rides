@@ -1,20 +1,29 @@
 # Lankan Rides frontend
 
-Multi-page frontend starter built with Nuxt 4, Vue 3, TypeScript, and Tailwind CSS 4. This folder is separate from the existing backend.
+Multi-page frontend built with Nuxt 4, Vue 3, TypeScript, and Tailwind CSS 4. Booking requests are sent to the back-office API.
 
 ## Open and run
 
-Open this `frontend` folder in VS Code. Install Node.js, then run:
+Start the back-office API in one PowerShell terminal:
 
-```sh
+```powershell
+Set-Location 'D:\Projects\fast-travel-backoffice'
+$env:PORT = '5000'
+npm start
+```
+
+In a second terminal, start the Lankan Rides frontend:
+
+```powershell
+Set-Location 'D:\Projects\Lankan-Rides\frontend'
+Copy-Item .env.example .env
 npm install
-cp .env.example .env
 npm run dev
 ```
 
-On Windows PowerShell, copy the environment file with `Copy-Item .env.example .env`.
+Open `http://localhost:3000/booking`. The frontend sends bookings to `http://localhost:5000/api/bookings`; the back-office API stores them in its configured database. The back-office server's default CORS allowlist already includes `http://localhost:3000`. If `ALLOWED_ORIGINS` is set in the back-office `.env`, make sure it also includes that origin.
 
-Set `NUXT_PUBLIC_API_BASE` in `.env` to the existing backend API base URL. The booking form currently posts to `/bookings`; adjust that path and the payload in `app/pages/booking.vue` to match the backend's actual API contract. Browser requests may also require the backend to allow this frontend's origin through CORS.
+The website repository also has a separate `backend` folder. Do not start that backend for this integration; it stores bookings separately from the back-office.
 
 ## Pages
 
@@ -25,4 +34,4 @@ Set `NUXT_PUBLIC_API_BASE` in `.env` to the existing backend API base URL. The b
 - `/about` about
 - `/booking` booking form
 
-The shared navigation and footer are in `app/layouts/default.vue`. Shared API configuration is in `nuxt.config.ts` and `app/composables/useApi.ts`.
+The shared navigation and footer are in `app/layouts/default.vue`. The back-office API base is configured in `.env` and used through `nuxt.config.ts` and `app/composables/useApi.ts`.
