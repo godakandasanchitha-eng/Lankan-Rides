@@ -398,7 +398,7 @@ watch(
       <slot />
 
       <!-- Auto-Scrolling Stacked Card CTA Section -->
-      <section class="bg-white px-5 py-12 md:px-8 md:py-16">
+      <section class="bg-white px-5 pt-12 md:px-8 md:pt-16">
         <div
           class="
             relative isolate mx-auto max-w-7xl overflow-hidden rounded-[36px]
@@ -590,18 +590,7 @@ watch(
     </main>
 
     <!-- Footer -->
-    <footer class="relative bg-black px-6 pt-16 pb-8 text-white">
-      <svg
-        class="pointer-events-none absolute bottom-full left-0 h-14 w-full text-black"
-        viewBox="0 0 1440 56"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <path
-          fill="currentColor"
-          d="M0 56 C240 56 250 11 570 11 C690 11 700 2 760 3 C900 6 920 40 1100 35 C1250 30 1270 56 1440 56 L1440 56 L0 56 Z"
-        />
-      </svg>
+    <footer class="relative rounded-t-[32px] bg-black px-6 pt-16 pb-8 text-white">
       <div class="mx-auto max-w-7xl grid gap-12 lg:grid-cols-12 lg:items-start">
         <!-- Left & Middle: Navigation Links -->
         <div class="grid grid-cols-2 gap-8 sm:grid-cols-2 lg:col-span-8">
