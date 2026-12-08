@@ -398,7 +398,7 @@ watch(
       <slot />
 
       <!-- Auto-Scrolling Stacked Card CTA Section -->
-      <section class="bg-white px-5 pt-12 md:px-8 md:pt-16">
+      <section class="bg-white px-5 py-12 md:px-8 md:py-16">
         <div
           class="
             relative isolate mx-auto max-w-7xl overflow-hidden rounded-[36px]
@@ -590,113 +590,115 @@ watch(
     </main>
 
     <!-- Footer -->
-    <footer class="relative rounded-t-[32px] bg-black px-6 pt-16 pb-8 text-white">
-      <div class="mx-auto max-w-7xl grid gap-12 lg:grid-cols-12 lg:items-start">
-        <!-- Left & Middle: Navigation Links -->
-        <div class="grid grid-cols-2 gap-8 sm:grid-cols-2 lg:col-span-8">
-          <ul class="space-y-4 text-xs font-semibold tracking-wider text-white">
-            <li><NuxtLink to="/" class="hover:text-[#f97316]">HOME</NuxtLink></li>
-            <li><NuxtLink to="/services" class="hover:text-[#f97316]">SERVICES</NuxtLink></li>
-            <li><NuxtLink to="/destinations" class="hover:text-[#f97316]">DESTINATIONS</NuxtLink></li>
-            <li>
+    <div class="bg-white px-1.5 md:px-3">
+      <footer class="rounded-t-[36px] bg-black px-6 pt-16 pb-8 text-white md:px-10">
+        <div class="mx-auto max-w-7xl grid gap-12 lg:grid-cols-12 lg:items-start">
+          <!-- Left & Middle: Navigation Links -->
+          <div class="grid grid-cols-2 gap-8 sm:grid-cols-2 lg:col-span-8">
+            <ul class="space-y-4 text-xs font-semibold tracking-wider text-white">
+              <li><NuxtLink to="/" class="hover:text-[#f97316]">HOME</NuxtLink></li>
+              <li><NuxtLink to="/services" class="hover:text-[#f97316]">SERVICES</NuxtLink></li>
+              <li><NuxtLink to="/destinations" class="hover:text-[#f97316]">DESTINATIONS</NuxtLink></li>
+              <li>
+                <NuxtLink
+                  :to="{ path: '/booking', hash: '#contact-info' }"
+                  class="hover:text-[#f97316]"
+                  @click="scrollToContactInfo"
+                >
+                  CONTACT US
+                </NuxtLink>
+              </li>
+            </ul>
+
+            <ul class="space-y-4 text-xs font-semibold tracking-wider text-white">
+              <li><NuxtLink to="/about" class="hover:text-[#f97316]">PRIVACY POLICY</NuxtLink></li>
+              <li><NuxtLink to="/about" class="hover:text-[#f97316]">TERM AND CONDITION</NuxtLink></li>
+            </ul>
+          </div>
+
+          <!-- Right Column: Plan your island journey & Button -->
+          <div class="lg:col-span-4">
+            <h3 class="text-sm font-bold tracking-wide text-white">
+              Plan your island journey
+            </h3>
+            <p class="mt-2 text-xs text-white/65">
+              Connect with our local team to organize your private transfer or island tour.
+            </p>
+
+            <div class="mt-4">
               <NuxtLink
-                :to="{ path: '/booking', hash: '#contact-info' }"
-                class="hover:text-[#f97316]"
-                @click="scrollToContactInfo"
+                to="/booking"
+                class="
+                  inline-flex items-center justify-center rounded-full
+                  bg-[#f97316] px-6 py-3 text-xs font-semibold text-black
+                  transition-colors
+                  hover:bg-[#ea580c] hover:text-white
+                "
               >
-                CONTACT US
+                Plan a ride →
               </NuxtLink>
-            </li>
-          </ul>
+            </div>
 
-          <ul class="space-y-4 text-xs font-semibold tracking-wider text-white">
-            <li><NuxtLink to="/about" class="hover:text-[#f97316]">PRIVACY POLICY</NuxtLink></li>
-            <li><NuxtLink to="/about" class="hover:text-[#f97316]">TERM AND CONDITION</NuxtLink></li>
-          </ul>
-        </div>
+            <!-- Social Icons -->
+            <div class="mt-6 flex items-center gap-3">
+              <a
+                href="https://linkedin.com"
+                target="_blank"
+                rel="noopener"
+                aria-label="LinkedIn"
+                class="
+                  flex size-10 items-center justify-center rounded-xl
+                  border border-white/10 bg-[#161618] text-white transition
+                  hover:border-[#f97316] hover:bg-[#f97316] hover:text-black
+                "
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="size-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+              </a>
 
-        <!-- Right Column: Plan your island journey & Button -->
-        <div class="lg:col-span-4">
-          <h3 class="text-sm font-bold tracking-wide text-white">
-            Plan your island journey
-          </h3>
-          <p class="mt-2 text-xs text-white/65">
-            Connect with our local team to organize your private transfer or island tour.
-          </p>
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener"
+                aria-label="Instagram"
+                class="
+                  flex size-10 items-center justify-center rounded-xl
+                  border border-white/10 bg-[#161618] text-white transition
+                  hover:border-[#f97316] hover:bg-[#f97316] hover:text-black
+                "
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                </svg>
+              </a>
 
-          <div class="mt-4">
-            <NuxtLink
-              to="/booking"
-              class="
-                inline-flex items-center justify-center rounded-full
-                bg-[#f97316] px-6 py-3 text-xs font-semibold text-black
-                transition-colors
-                hover:bg-[#ea580c] hover:text-white
-              "
-            >
-              Plan a ride →
-            </NuxtLink>
-          </div>
-
-          <!-- Social Icons -->
-          <div class="mt-6 flex items-center gap-3">
-            <a
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noopener"
-              aria-label="LinkedIn"
-              class="
-                flex size-10 items-center justify-center rounded-xl
-                border border-white/10 bg-[#161618] text-white transition
-                hover:border-[#f97316] hover:bg-[#f97316] hover:text-black
-              "
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" class="size-4" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
-              </svg>
-            </a>
-
-            <a
-              href="https://instagram.com"
-              target="_blank"
-              rel="noopener"
-              aria-label="Instagram"
-              class="
-                flex size-10 items-center justify-center rounded-xl
-                border border-white/10 bg-[#161618] text-white transition
-                hover:border-[#f97316] hover:bg-[#f97316] hover:text-black
-              "
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-              </svg>
-            </a>
-
-            <a
-              href="https://facebook.com"
-              target="_blank"
-              rel="noopener"
-              aria-label="Facebook"
-              class="
-                flex size-10 items-center justify-center rounded-xl
-                border border-white/10 bg-[#161618] text-white transition
-                hover:border-[#f97316] hover:bg-[#f97316] hover:text-black
-              "
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" class="size-4" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 2a10 10 0 1 0 0 20v-7h-2.5v-3H12V9.5a3.5 3.5 0 0 1 3.5-3.5h2.5v3h-2c-.55 0-1 .45-1 1v2h3l-.5 3h-2.5v7a10 10 0 0 0 2.5-18z"/>
-              </svg>
-            </a>
+              <a
+                href="https://facebook.com"
+                target="_blank"
+                rel="noopener"
+                aria-label="Facebook"
+                class="
+                  flex size-10 items-center justify-center rounded-xl
+                  border border-white/10 bg-[#161618] text-white transition
+                  hover:border-[#f97316] hover:bg-[#f97316] hover:text-black
+                "
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="size-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2a10 10 0 1 0 0 20v-7h-2.5v-3H12V9.5a3.5 3.5 0 0 1 3.5-3.5h2.5v3h-2c-.55 0-1 .45-1 1v2h3l-.5 3h-2.5v7a10 10 0 0 0 2.5-18z"/>
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- Divider & Copyright -->
-      <div class="mx-auto mt-12 max-w-7xl border-t border-white/10 pt-6 text-center text-xs text-white/50">
-        LANKAN RIDES, 2026 ALL RIGHTS RESERVED.
-      </div>
-    </footer>
+        <!-- Divider & Copyright -->
+        <div class="mx-auto mt-12 max-w-7xl border-t border-white/10 pt-6 text-center text-xs text-white/50">
+          LANKAN RIDES, 2026 ALL RIGHTS RESERVED.
+        </div>
+      </footer>
+    </div>
   </div>
 </template>
